@@ -82,7 +82,7 @@ ___TEMPLATE_PARAMETERS___
     "radioItems": [
       {
         "value": "base",
-        "displayValue": "Teads Universal Pixel"
+        "displayValue": "Teads Pixel"
       },
       {
         "value": "event",
@@ -533,7 +533,7 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: Set Pixel ID - Universal Pixel
+- name: Set Pixel ID - Teads Pixel
   code: "const mockData = { \n  pixelId: \"1234\",\n  pixelType: \"base\",\n  accountType:\
     \ \"tam\",\n};\n\nvar event = runCode(mockData);\n\nassertThat(event).isEqualTo({});\n\
     assertApi('gtmOnSuccess').wasCalled();"
@@ -542,7 +542,7 @@ scenarios:
     \ \"tam\",\n  advertiserEventType: \"legacyConversion\",\n  legacyConversionName:\
     \ \"conversion test\",\n};\n\nvar event = runCode(mockData);\n\nassertThat(event.conversionType).isEqualTo(\"\
     conversion test\");\nassertApi('gtmOnSuccess').wasCalled();"
-- name: Set Advertiser ID - Universal Pixel
+- name: Set Advertiser ID - Teads Pixel
   code: "const mockData = { \n  pixelId: \"1234\",\n  pixelType: \"base\",\n  accountType:\
     \ \"ms\",\n};\n\nvar event = runCode(mockData);\n\nassertThat(event).isEqualTo({});\n\
     assertApi('gtmOnSuccess').wasCalled();"
@@ -559,7 +559,7 @@ scenarios:
     );\nassertThat(event.product_name).isEqualTo(\"Jordan\");\nassertThat(event.conversionType).isEqualTo(\"\
     AddToWishlist\");\nassertThat(event.price).isEqualTo(\"23.4\");\nassertThat(event.currency).isEqualTo(\"\
     EUR\");\n\nassertApi('gtmOnSuccess').wasCalled();"
-- name: Conversion parameters - Not publish if Universal Pixel is set
+- name: Conversion parameters - Not publish if Teads Pixel is set
   code: "const mockData = { \n  pixelId: \"1234\",\n  pixelType: \"event\",\n  accountType:\
     \ \"tam\",\n  price: \"23.4\",\n  currency: \"EUR\"\n};\n\nvar event = runCode(mockData);\n\
     \nassertThat(event).isEqualTo({});\n\nassertApi('gtmOnSuccess').wasCalled();"
